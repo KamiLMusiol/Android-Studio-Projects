@@ -1,0 +1,35 @@
+<html>
+<head>
+
+    <style>
+        body { text-align: center; padding: 20px;  }
+        input { width: 80%; padding: 10px; }
+        button { width: 60%; padding: 10px; }
+    </style>
+</head>
+<body>
+<center>
+    <h2>Wpisz wymarzony prezent:</h2>
+    <input type="present" id="namePresent"/><br><br><br>
+
+    <button onclick="addPresent()">Dodaj do listy</button><br><br><br>
+
+    <button onclick="createPostcard()">generuj list</button><br><br><br>
+
+    <div id= "lista"></div>
+
+</center>
+<script type="text/javascript">
+    function addPresent()
+    {
+        var x = document.getElementById("namePresent").value;
+        if(x.length > 0)
+            activity.addPresent(document.getElementById("namePresent").value);
+    }
+    function createPostcard()
+    {
+        activity.createPostcard();
+    }
+</script>
+</body>
+</html>
