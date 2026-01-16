@@ -9,6 +9,10 @@ import android.webkit.JavascriptInterface
 class Kartka : AppCompatActivity() {
 
     private var receivedList: String? = ""
+
+    private var receivedPhoto: String? = ""
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
@@ -16,12 +20,13 @@ class Kartka : AppCompatActivity() {
         //WebView - kontrolka wyswietlajaca html
         val page = WebView(this)
         receivedList = intent.getStringExtra("lista_prezentow")
+        receivedPhoto = intent.getStringExtra("zdjecie_base64") // Odbiór zdjęcia
         //wlaczenie obslugi JS
         page.settings.javaScriptEnabled=true
 
         //dodanie interfejsu pomiędzy Kotlinem a JS
         //this - obiekt tej klasy dostarcza metody JSInterface, activity - nazwa widoczna w JS
-        page.addJavascriptInterface(this, "activity") //ODKOMENTOWAC DLA JS
+        page.addJavascriptInterface(this, "activity")
 
         //zaladowanie zawartosci kontroli WebView - pliki z katalogu assests w projekcie
         page.loadUrl("file:///android_asset/Kartka.html")
@@ -35,5 +40,11 @@ class Kartka : AppCompatActivity() {
     @JavascriptInterface
     fun getWishes(): String {
         return receivedList ?: "Brak prezentów"
+    }
+
+
+    @JavascriptInterface
+    fun getPhotoData(): String {
+        return receivedPhoto ?: ""
     }
 }

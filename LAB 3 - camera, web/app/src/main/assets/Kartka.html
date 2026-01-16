@@ -3,67 +3,77 @@
     body {
         margin: 0;
         padding: 0;
-        /* 1. Ustawienie Twojego obrazka jako tła */
+        /*obrazke tłem */
         background-image: url('kartka.jpg');
-        background-size: 100% 100%; /* Rozciągnij na cały ekran (landscape) */
+        background-size: 100% 100%;
         background-repeat: no-repeat;
         height: 100vh; /* Pełna wysokość ekranu */
 
-        /* Styl czcionki przypominający pismo ręczne */
-        font-family: 'Comic Sans MS', 'Brush Script MT', cursive, sans-serif;
+
     }
 
-    /* 2. Kontener na listę prezentów */
+    /* kontener na listę prezentów */
     #listaPrezentow {
         position: absolute;
 
-        /* POZYCJONOWANIE (Dopasowane do Twojego obrazka): */
-        top: 28%;    /* Zaczynamy nieco pod napisem "Lista prezentów:" */
-        left: 2%;    /* Margines od lewej krawędzi */
-        width: 45%;  /* Szerokość tylko do pionowej kreski na środku */
-        height: 65%; /* Wysokość do dołu kartki */
+       /*pozycja*/
+        top: 28%;
+        left: 2%;
+        width: 45%;
+        height: 65%;
 
-        /* STYL TEKSTU */
-        font-size: 18px;
-        color: #000066; /* Ciemny granat (jak długopis) */
-        line-height: 1.4; /* Odstępy między liniami */
+        /* tekst */
+        font-size: 25px;
+        color: #000066; /* granat */
+        line-height: 1.4; /* odstępy między liniami */
         padding-left: 10px;
 
-        /* PRZEWIJANIE (Wymóg z instrukcji) */
-        overflow-y: auto; /* Pasek przewijania, jak lista jest za długa */
+        /* przewijanie jak dlugie */
+        overflow-y: auto;
     }
     ::-webkit-scrollbar {
             width: 10px;
         }
         /* Tło paska */
         ::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.3);
+            background: rgba(0, 255, 255, 0.3);
         }
-        /* Suwak (to co się rusza) */
+        /* suwak */
         ::-webkit-scrollbar-thumb {
-            background: #FF5722; /* Pomarańczowy kolor - żebyś go widział! */
+            background: #000000; /* czorny jak wungiel*/
             border-radius: 5px;
         }
-    /* Opcjonalnie: Miejsce na Nadawcę (Zadanie 3) - na razie puste */
-    #nadawca {
-        position: absolute;
-        top: 8%;     /* Obok napisu "Nadawca:" */
-        left: 20%;
-        font-size: 16px;
-        font-weight: bold;
-    }
+        /* zdjecie */
+        #znaczek {
+            position: absolute;
+
+            top: 4%;
+            right: 8%;
+            width: 11%;
+            height: 25%;
+
+
+        }
+
 </style>
 <body onload="pokazZyczenia()">
 
-    <div id="listaPrezentow"></div>
+<div id="listaPrezentow"></div>
 
-    <script type="text/javascript">
-        function pokazZyczenia() {
+<img id="znaczek" src="" alt="Znaczek" />
+
+<script type="text/javascript">
+    function pokazZyczenia() {
         // Pobieramy dane z Kotlina (Kartka.kt)
-            var lista = activity.getWishes();
-
-        // Wstawiamy listę do diva
+        var lista = activity.getWishes();
         document.getElementById("listaPrezentow").innerHTML = lista;
+
+        // Pobieramy zdjęcie
+        var fotoDane = activity.getPhotoData();
+        if(fotoDane.length > 0) {
+            // Teraz to zadziała, bo element img o id="znaczek" już istnieje
+            document.getElementById("znaczek").src = "data:image/png;base64," + fotoDane;
+        }
     }
 </script>
 </body>
