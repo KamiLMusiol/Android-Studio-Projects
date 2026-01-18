@@ -53,7 +53,24 @@
             height: 25%;
 
 
+
+
+
         }
+#nadawca {
+        position: absolute;
+        top: 5%;      /* W lewym górnym rogu */
+        left: 30%;
+        width: 40%;   /* Miejsce na tekst */
+
+        font-size: 14px;
+        font-weight: bold;
+        color: #333;
+        background-color: rgba(255, 255, 255, 0.7); /* Lekkie tło, żeby było widać na obrazku */
+        padding: 5px;
+        border-radius: 5px;
+    }
+
 
 </style>
 <body onload="pokazZyczenia()">
@@ -61,6 +78,8 @@
 <div id="listaPrezentow"></div>
 
 <img id="znaczek" src="" alt="Znaczek" />
+
+<div id="nadawca"></div>
 
 <script type="text/javascript">
     function pokazZyczenia() {
@@ -74,6 +93,12 @@
             // Teraz to zadziała, bo element img o id="znaczek" już istnieje
             document.getElementById("znaczek").src = "data:image/png;base64," + fotoDane;
         }
+
+
+        var loc = activity.getSenderLocation();
+            if (loc && loc !== "Brak GPS") {
+                document.getElementById("nadawca").innerHTML =  loc;
+            }
     }
 </script>
 </body>

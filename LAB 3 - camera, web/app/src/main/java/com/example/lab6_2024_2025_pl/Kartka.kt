@@ -11,7 +11,7 @@ class Kartka : AppCompatActivity() {
     private var receivedList: String? = ""
 
     private var receivedPhoto: String? = ""
-
+    private var receivedLocation: String? = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
 
@@ -21,6 +21,7 @@ class Kartka : AppCompatActivity() {
         val page = WebView(this)
         receivedList = intent.getStringExtra("lista_prezentow")
         receivedPhoto = intent.getStringExtra("zdjecie_base64") // Odbiór zdjęcia
+        receivedLocation = intent.getStringExtra("nadawca_geo")
         //wlaczenie obslugi JS
         page.settings.javaScriptEnabled=true
 
@@ -46,5 +47,10 @@ class Kartka : AppCompatActivity() {
     @JavascriptInterface
     fun getPhotoData(): String {
         return receivedPhoto ?: ""
+    }
+
+    @JavascriptInterface
+    fun getSenderLocation(): String {
+        return receivedLocation ?: ""
     }
 }
